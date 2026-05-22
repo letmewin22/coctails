@@ -50,7 +50,7 @@ export default function App() {
         <div className="app-divider" />
       </header>
 
-      <CocktailGrid onOpen={openCocktail} />
+      <CocktailGrid onOpen={openCocktail} activeSlug={activeSlug} />
 
       <AnimatePresence>
         {activeCocktail && (
