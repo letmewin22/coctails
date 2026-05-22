@@ -1,0 +1,400 @@
+@import './fonts.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Domaine Display Condensed', 'Times New Roman', serif;
+  font-weight: 400;
+  background: #1a1612;
+  color: #f4ece0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+body.poster-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- App layout ---------- */
+
+.app {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 48px) clamp(40px, 8vw, 96px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: clamp(28px, 5vw, 64px);
+}
+
+.app-title {
+  font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.app-subtitle {
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0 0 14px;
+}
+
+.app-subtitle-uk {
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: 14px 0 0;
+}
+
+.app-divider {
+  width: 64px;
+  height: 1px;
+  background: currentColor;
+  margin: 22px auto 0;
+  opacity: 0.4;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  gap: clamp(14px, 2.4vw, 28px);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.4vw, 28px);
+  text-align: left;
+  width: 100%;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 12px 30px -18px rgba(0, 0, 0, 0.45);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 26px 50px -22px rgba(0, 0, 0, 0.55);
+}
+
+.card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.card-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  margin: 0 0 16px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-name {
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .card-name {
+    font-size: 2.55rem;
+  }
+}
+
+.card-name-uk {
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+
+.card-description {
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 14px 0 0;
+  opacity: 0.78;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  margin: 4px 0 12px;
+}
+
+/* ---------- Poster (full-screen overlay) ---------- */
+
+.poster-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 12, 8, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.poster {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.poster-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 5vw, 72px) clamp(20px, 6vw, 96px) clamp(40px, 8vw, 120px);
+  position: relative;
+}
+
+.poster-close {
+  position: fixed;
+  top: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 28px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  z-index: 70;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.poster-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(90deg);
+}
+
+.poster-close svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.poster-image-wrap {
+  margin: clamp(28px, 5vw, 56px) auto clamp(20px, 4vw, 40px);
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 28px 36px -12px rgba(0, 0, 0, 0.32);
+}
+
+.poster-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-content {
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+.poster-name {
+  font-weight: 900;
+  font-size: clamp(3.6rem, 10vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.poster-name-uk {
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin: 14px 0 0;
+}
+
+.poster-rule {
+  width: 72px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  margin: clamp(20px, 3vw, 32px) auto;
+}
+
+.poster-columns {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: clamp(16px, 4vw, 56px);
+  text-align: left;
+  margin-top: clamp(8px, 2vw, 16px);
+}
+
+.poster-col-divider {
+  display: block;
+  background: currentColor;
+  opacity: 0.25;
+  width: 1px;
+  align-self: stretch;
+}
+
+.poster-col-label {
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.poster-col-left {
+  text-align: left;
+}
+
+.poster-col-right {
+  text-align: left;
+}
+
+.poster-description {
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+.poster-ingredients {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poster-ingredients li {
+  font-size: clamp(0.92rem, 1.8vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.35;
+}
+
+.poster-ingredients li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+@media (min-width: 720px) {
+  .poster-ingredients li {
+    padding-left: 22px;
+  }
+  .poster-ingredients li::before {
+    width: 12px;
+  }
+}

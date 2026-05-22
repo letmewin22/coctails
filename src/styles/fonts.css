@@ -1,0 +1,91 @@
+/* Domaine Display Condensed — usage: test fonts only, for personal/party use */
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-regular-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-medium-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-semibold-italic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-bold-italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-extrabold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-extrabold-italic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Domaine Display Condensed';
+  src: url('/fonts/test-domaine-display-condensed-black-italic.woff2') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
